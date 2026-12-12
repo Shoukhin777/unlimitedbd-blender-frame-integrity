@@ -1,0 +1,18 @@
+# UnlimitedBD Blender Frame Integrity
+
+> Audit an expected Blender PNG frame sequence for missing frames, corrupt PNG chunk checksums, incorrect dimensions and optional trusted file hashes.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [Core](core.py)
+- [CLI](tool.py)
+- [Tests](test_core.py)
+- [License](LICENSE)
+
+Inputs: Expected frame interval, width and height, optional trusted SHA-256 per frame, and operator-selected local output directory.
+
+Outputs: Frame-level status and completeness gate; actual SHA-256 for valid files.
+
+Limits: PNG structural and CRC checks only, not full pixel decoding or image quality certification. No files modified. Maximum 1000 frames and 16 MiB per frame; no arbitrary file paths from job input.
